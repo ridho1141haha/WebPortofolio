@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ridho Alhasan | Personal Portfolio</title>
+    <meta name="description" content="Portfolio resmi Ridho Alhasan, siswa PPLG di SMKN 2 Surakarta.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="logo" style="font-weight: 700; font-size: 1.4rem; letter-spacing: -1px;">RA<span
+                style="color:var(--accent-color)">.</span></div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Beranda</a></li>
+                <li><a href="#about">Profil</a></li>
+                <li><a href="#skills">Keahlian</a></li>
+                <li><a href="#projects">Proyek</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Dynamic Hero Section -->
+        <section id="hero" class="hero visible" style="position:relative">
+            <div class="admin-only" style="position:absolute; top:20%; right:10%">
+                <button class="btn-icon" onclick="openModal('hero')">✏️ Edit Hero</button>
+            </div>
+            <h1 id="hero-name">Ridho Alhasan</h1>
+            <p>Saya adalah <span id="typing" class="typing"></span></p>
+            <div style="display: flex; gap: 1rem;">
+                <a href="#projects" class="btn">Lihat Proyek</a>
+                <a href="#contact" class="btn"
+                    style="background: transparent; border: 1.5px solid var(--accent-color);">Hubungi Saya</a>
+            </div>
+        </section>
+
+        <!-- Dynamic About Section -->
+        <section id="about">
+            <h2 class="section-title">Tentang Saya</h2>
+            <div class="card glass" style="position:relative">
+                <div class="admin-only" style="position:absolute; top:1rem; right:1rem">
+                    <button class="btn-icon" onclick="openModal('about')">✏️ Edit Bio</button>
+                </div>
+                <div id="about-content">
+                    <!-- Data will be injected here -->
+                </div>
+
+                <div class="grid"
+                    style="margin-top: 3rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="glass" style="padding: 1.5rem; text-align: center;">
+                        <span style="font-size: 2rem;">🎓</span>
+                        <h4 style="margin-top: 1rem;">Pendidikan</h4>
+                        <p id="about-edu-summary" style="font-size: 0.9rem; color: var(--text-muted);"></p>
+                    </div>
+                    <div class="glass" style="padding: 1.5rem; text-align: center;">
+                        <span style="font-size: 2rem;">📍</span>
+                        <h4 style="margin-top: 1rem;">Lokasi</h4>
+                        <p id="about-location" style="font-size: 0.9rem; color: var(--text-muted);"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Education Section -->
+        <section id="education">
+            <h2 class="section-title">Riwayat Pendidikan</h2>
+            <div id="education-container" class="grid">
+                <!-- Data injected here -->
+            </div>
+            <div class="admin-only" style="text-align: center; margin-top: 2rem;">
+                <button class="btn-sm glass" onclick="openModal('education')">+ Tambah Pendidikan</button>
+            </div>
+        </section>
+
+        <!-- Dynamic Skills Section -->
+        <section id="skills">
+            <h2 class="section-title">Keahlian & Hobi</h2>
+            <div class="grid">
+                <div class="card glass">
+                    <h3>Peminatan Utama</h3>
+                    <div id="main-skills-container" class="skill-container">
+                        <!-- Data injected here -->
+                    </div>
+                    <div class="admin-only" style="margin-top: 1.5rem;">
+                        <button class="btn-sm glass" onclick="openModal('mainSkills')">+ Tambah Keahlian</button>
+                    </div>
+                </div>
+                <div class="card glass" id="hobbies-card">
+                    <h3>Hobi & Aktivitas</h3>
+                    <div id="hobbies-container" class="skill-container">
+                        <!-- Data injected here -->
+                    </div>
+                    <div class="admin-only" style="margin-top: 1.5rem;">
+                        <button class="btn-sm glass" onclick="openModal('hobbies')">+ Tambah Hobi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Projects Section -->
+        <section id="projects">
+            <h2 class="section-title">Proyek Pilihan</h2>
+            <div id="projects-container" class="grid">
+                <!-- Data injected here -->
+            </div>
+            <div class="admin-only" style="text-align: center; margin-top: 2rem;">
+                <button class="btn-sm glass" onclick="openModal('projects')">+ Tambah Proyek</button>
+            </div>
+        </section>
+
+        <section id="contact" style="text-align: center; min-height: auto;">
+            <h2 class="section-title">Mari Berhubungan</h2>
+            <div class="card glass" style="max-width: 600px; margin: 0 auto;">
+                <p id="contact-text">Saya selalu terbuka untuk diskusi mengenai peluang kolaborasi ataupun sekadar
+                    bertukar pikiran.</p>
+                <div style="margin-top: 2rem;">
+                    <a id="contact-link" href="mailto:contact@ridhoalhasan.com" class="btn">Kirim Email</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p id="footer-text">&copy; 2026 Ridho Alhasan. Dikembangkan dengan dedikasi.</p>
+    </footer>
+
+    <!-- Admin Tools -->
+    <div id="admin-panel" class="admin-panel">
+        <button id="admin-toggle" class="glass" title="Toggle Admin Mode">🛠️</button>
+    </div>
+
+    <!-- Modal Form -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content glass">
+            <h2 id="modal-title">Edit Konten</h2>
+            <form id="crud-form">
+                <input type="hidden" id="form-type">
+                <input type="hidden" id="edit-id">
+                <div id="form-fields" style="max-height: 400px; overflow-y: auto; padding-right: 10px;">
+                    <!-- Fields injected here -->
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn" style="flex: 1;">Simpan</button>
+                    <button type="button" class="btn" style="flex: 1; background: rgba(255, 255, 255, 0.1);"
+                        onclick="closeModal()">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
